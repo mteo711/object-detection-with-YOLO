@@ -1,0 +1,145 @@
+/* Corpo della pagina */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f7f8fa;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Titolo principale */
+h1 {
+    text-align: center;
+    font-size: 52px;
+    color: #2c3e50;
+    margin-top: 50px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+    width: 100%; /* Impostiamo una larghezza al 100% per farlo andare a capo */
+    word-wrap: break-word; /* Fare andare il testo a capo se necessario */
+    transition: all 0.3s ease-in-out;
+}
+
+h1:hover {
+    color: #16a085;
+    text-shadow: 0 4px 15px rgba(22, 160, 133, 0.7);
+    transform: translateY(-5px);
+}
+
+/* Titoli secondari */
+h2 {
+    color: #16a085;
+    font-size: 30px;
+    margin-top: 30px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 8px;
+    width: 100%; /* Impostiamo una larghezza al 100% per farlo andare a capo */
+    word-wrap: break-word; /* Fare andare il testo a capo se necessario */
+    transition: all 0.3s ease-in-out;
+}
+
+h2:hover {
+    color: #2c3e50;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transform: translateY(-5px);
+}
+
+/* Immagine elaborata */
+img {
+    display: block;
+    max-width: 90%;
+    margin: 20px auto;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Tabella */
+table {
+    margin: 40px auto;
+    border-collapse: collapse;
+    width: 80%;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    color: #333;
+    font-size: 16px;
+}
+
+th {
+    background-color: #16a085;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+td {
+    background-color: #f9f9f9;
+}
+
+tr:hover td {
+    background-color: #e1f5f1;
+}
+
+/* Bottone per aggiornare immagine */
+input[type="file"] {
+    padding: 10px 20px;
+    border: none;
+    background-color: #16a085;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+input[type="file"]:hover {
+    background-color: #1abc9c;
+}
+
+/* Contenitore principale */
+.container {
+    width: 90%;
+    margin: 0 auto;
+    max-width: 1200px;
+    flex: 1;
+    padding: 20px;
+}
+
+/* Sezione del footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #16a085;
+    color: white;
+    border-top: 2px solid #ddd;
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-weight: bold;
+}

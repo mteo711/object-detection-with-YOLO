@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="stile.css">
+    <title>Rilevamento Oggetti</title>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Rilevamento Oggetti</h1>    
+        <h2 class="subtitle">Immagine Elaborata</h2>
+        <img id="outputImage" class="output-image" src="output_image.jpg" alt="Immagine elaborata">
+        <h2 class="subtitle">Dettagli Rilevamento</h2>
+        <table id="detectionDetails" class="detection-table">
+            <thead>
+                <tr>
+                    <th>Oggetto</th>
+                    <th>Confidenza</th>
+                    <th>Bounding Box</th>
+                </tr>
+            </thead>
+            <tbody id="detailsTableBody">
+                <!-- I dettagli rilevati saranno aggiunti dinamicamente dallo script Python -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+    window.onload = function() {
+    // Aggiorna l'immagine con un timestamp per evitare la cache
+    const imgElement = document.getElementById('outputImage');
+    imgElement.src = `output_image.jpg?t=${new Date().getTime()}`;
+
+    // Aggiorna la tabella con i dati JSON
+    fetch(`detection_details.json?t=${new Date().getTime()}`) // Evita la cache
+        .then(response => response.json())
+        .then(detectionDetails => {
+            const tbody = document.getElementById('detailsTableBody');
+            tbody.innerHTML = ''; // Pulisce la tabella
+            detectionDetails.forEach(detail => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${detail.label}</td>
+                    <td>${detail.score}</td>
+                    <td>${detail.box.join(', ')}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        })
+        .catch(error => console.error('Errore nel caricare i dettagli:', error));
+};
+
+       
+    </script>
+</body>
+</html>
